@@ -82,7 +82,7 @@ a{color:inherit}
 .predio{position:relative;background:repeating-linear-gradient(90deg,#111318 0 120px,#13151b 120px 240px)}
 .poco{position:absolute;top:0;bottom:0;right:0;width:var(--lane);background:linear-gradient(90deg,#0b0c10,#15171d 30%,#15171d 70%,#0b0c10);border-left:1px solid #22252d;pointer-events:none}
 .poco::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12px 50%,#2b2f38 2.5px,transparent 3px) 0 0/100% 90px,radial-gradient(circle at calc(100% - 12px) 50%,#2b2f38 2.5px,transparent 3px) 0 0/100% 90px}
-.barra{position:fixed;left:0;top:0;width:var(--pw,10px);border-radius:2px;background:linear-gradient(90deg,#c2c2c4 0,#c4c4c6 30%,#d4d4d4 36%,#fff 40%,#fff 68%,#ececee 73%,#bfbfc1 80%,#bcbcbe 100%);box-shadow:0 0 14px #c6ff3d1f;z-index:29;pointer-events:none;display:none}
+.barra{position:fixed;left:0;top:0;width:var(--pw,10px);border-radius:6px 6px 2px 2px;background:linear-gradient(90deg,#c2c2c4 0,#c4c4c6 30%,#d4d4d4 36%,#fff 40%,#fff 68%,#ececee 73%,#bfbfc1 80%,#bcbcbe 100%);box-shadow:0 0 14px #c6ff3d1f;z-index:29;pointer-events:none;display:none}
 .andar{position:relative;min-height:92vh;padding:clamp(56px,9vh,96px) calc(var(--lane) + 2vw) clamp(56px,9vh,96px) max(5vw,16px);border-top:18px solid var(--slab);display:grid;align-content:center}
 .andar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--lime);box-shadow:0 0 18px var(--lime);opacity:.85}
 .andar::after{content:"";position:absolute;top:-18px;right:calc(var(--lane)/2 - 30px);width:60px;height:18px;background:#000;border-radius:40%}
@@ -176,7 +176,7 @@ a{color:inherit}
   <style>
   .video{position:relative;margin-top:34px;max-width:860px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:url(img/cenario.webp) center/cover;border:2px solid #2c3038;box-shadow:0 30px 60px #0008}
   .video::before{content:"";position:absolute;inset:0;background:#0e0f13a8}
-  .video img{position:absolute;right:6%;bottom:0;height:88%}
+  .video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1}
   .play{position:absolute;left:8%;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:16px;font-weight:600}
   .play i{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--lime);color:#0e0f13;font-style:normal;font-size:26px;box-shadow:0 0 0 10px #c6ff3d33;animation:pulsa 1.8s infinite}
   @keyframes pulsa{50%{box-shadow:0 0 0 18px #c6ff3d10}}
@@ -185,8 +185,7 @@ a{color:inherit}
   <section class="andar" data-andar="4">
     <span class="num">4</span><span class="placa">4º andar · Apresentação</span>
     <h2 class="rev">Em 2 minutos você entende tudo o que tem lá dentro.</h2>
-    <div class="video rev d1"><img src="img/acenando.webp" alt="Personagem do Atalho IA acenando"><div class="play"><i>▶</i><span>Assista à apresentação</span></div></div>
-    <p class="nota">O vídeo de apresentação entra aqui assim que for gravado.</p>
+    <div class="video rev d1"><video src="img/apresentacao.mp4" poster="img/apresentacao.webp" controls playsinline preload="none"></video></div>
   </section>
 
   <style>
@@ -290,7 +289,7 @@ a{color:inherit}
 .vento i{position:absolute;width:2px;border-radius:2px;background:linear-gradient(transparent,#c6ff3daa,transparent)}
 .poeira{position:absolute;left:10%;right:10%;bottom:6%;height:14%;border-radius:50%;background:radial-gradient(#c6ff3d66,transparent 65%);opacity:0;transform:scale(.4);transition:opacity .35s,transform .45s}
 .heroi.pousou .poeira{opacity:1;transform:scale(1.2)}
-@media(max-width:700px){:root{--lane:108px}.hero h1{font-size:clamp(30px,8.6vw,40px)}.hero p{margin:14px auto 20px}.rolar{display:none}.tag{margin-bottom:12px}.num{opacity:.5}.andar,.terreo{padding-right:116px}.num{right:112px}.elev{left:auto;right:6px;bottom:10px;top:auto;padding:5px 8px;font-size:0;gap:4px}.elev span{font-size:18px}.elev{top:auto;bottom:14px}}
+@media(max-width:700px){:root{--lane:108px}.hero h1{font-size:clamp(30px,8.6vw,40px)}.hero p{margin:14px auto 20px}.rolar{display:none}.tag{margin-bottom:12px}.num{opacity:.5}.andar,.terreo{padding-right:max(5vw,16px)}.num{right:14px}.placa{right:14px}.poco{display:none}.led{margin-right:0;z-index:31}.andar h2,.andar p,.andar .lead,.terreo h2,.andar li{text-shadow:0 0 6px #0e0f13,0 0 3px #0e0f13,0 0 1px #0e0f13}.andar>*:not(.num):not(.placa),.terreo>*:not(.pouso){position:relative;z-index:31}.elev{left:auto;right:6px;bottom:10px;top:auto;padding:5px 8px;font-size:0;gap:4px}.elev span{font-size:18px}.elev{top:auto;bottom:14px}}
 </style>
 <div class="barra" id="barraA" aria-hidden="true"></div><div class="barra" id="barraB" aria-hidden="true"></div><div class="heroi" id="heroi" aria-hidden="true"><div class="vento" id="vento"></div><canvas id="cv"></canvas><div class="poeira"></div></div>
 
@@ -339,7 +338,7 @@ function quadro(){
   const A=Math.max(120,heroH-22-.93*H1-.072*H2-alvo);
   const fim=root.scrollHeight-vh,chao=pouso.getBoundingClientRect().top,kfim=cl(1-(fim-y)/(vh*.8));
   let v,i,w,h,x,t,pousou=false;
-  if(y<A){v='v1';i=Math.min(N-1,Math.floor(y/A*N));h=H1;w=h*16/9;t=chaoHero-.93*h;x=barraX-PX.v1[i]*w;
+  if(y<A){v='v1';const D=Math.min(A*.35,mob?140:200);i=Math.min(N-1,Math.floor(cl((y-D)/(A-D))*N));h=H1;w=h*16/9;t=chaoHero-.93*h;x=barraX-PX.v1[i]*w;
     if(!mob&&btnL){const off=Math.min(0,(btnL-24)-(barraX-PX.v1[0]*w+.4*w));x+=off*(1-ease(cl(i/50)))}}
   else if(kfim<=0){v='v2';i=Math.floor((y-A)/7)%N;h=H2;w=h*9/16;t=alvo;x=barraX-PX.v2[i]*w}
   else{v='v3';i=Math.min(N-1,Math.floor(kfim*N));h=H2;w=h*9/16;t=lerp(alvo,chao-h*.9,ease(cl(kfim*1.6)));x=barraX-PX.v3[i]*w;pousou=i>58}
@@ -347,7 +346,7 @@ function quadro(){
   desenha(v,i,w,h);
   // uma barra só, contínua, atrás do personagem (a barra do vídeo foi apagada quadro a quadro)
   const pw=Math.max(6,H2*9/16*13/405);root.style.setProperty('--pw',pw.toFixed(1)+'px');
-  seg(BA,barraX-pw/2,Math.max(-y,0),Math.min(chao,vh+10));BB.style.display='none';
+  seg(BA,barraX-pw/2,Math.max(chaoHero-.92*H1,-10),Math.min(chao,vh+10));BB.style.display='none';
   H.classList.toggle('pousou',pousou);
   vel=lerp(vel,Math.abs(y-ultY),.2);ultY=y;
   V.style.opacity=v==='v2'?cl(vel/25):0;
