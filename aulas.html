@@ -31,13 +31,24 @@ let curso = [], feitas = new Set();
 const pub = m => m.aulas.filter(a => a.publicada !== false);
 const temVideo = a => !!embed(a.video_url);
 const todas = () => curso.flatMap(m => pub(m).map(a => ({ ...a, mod: m })));
+// liberação programada: cada aula ainda sem vídeo ganha uma data, uma nova a cada 18h (na ordem do curso)
+const INICIO = Date.parse('2026-12-09T03:40:00Z'), PASSO = 18 * 3600e3;
+let LIB = new Map();
+function calcLib() { LIB = new Map(); let k = 0; for (const a of todas()) if (!temVideo(a)) LIB.set(a.id, INICIO + (++k) * PASSO) }
+function falta(ts) {
+  const d = ts - Date.now(); if (d <= 0) return null;
+  const s = Math.floor(d / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60, z = n => String(n).padStart(2, '0');
+  return h >= 48 ? `${Math.floor(h / 24)}d ${z(h % 24)}h ${z(m)}min` : `${z(h)}:${z(m)}:${z(ss)}`;
+}
+const libTxt = (ts, curto) => { const f = falta(ts); return f ? (curto ? '🔒 ' + f : f) : (curto ? '🎬 em gravação' : null) };
+setInterval(() => document.querySelectorAll('[data-lib]').forEach(el => { const t = libTxt(+el.dataset.lib, el.dataset.curto); if (t !== null) el.textContent = t; else el.closest('.cont')?.classList.add('gravando') }), 1000);
 
 try {
   if (!(await A.temAcesso())) {
     app.innerHTML = `<div class="boas"><div><h1>Seu acesso não está ativo</h1><p>Não encontramos uma compra ativa para <b>${esc(u.email)}</b>. Se você comprou com outro e-mail, entre com ele. Se precisar de ajuda, fale com o suporte.</p><a class="btn" href="index.html#oferta">Ver o curso</a></div></div>`;
     throw 0;
   }
-  ;[curso, feitas] = await Promise.all([A.curso(), A.feitas()]);
+  ;[curso, feitas] = await Promise.all([A.curso(), A.feitas()]); calcLib();
   addEventListener('hashchange', rota); rota();
 } catch (e) { if (e) { console.error(e); app.innerHTML = '<div class="carregando">Não deu pra carregar agora. Atualize a página.</div>' } }
 
@@ -108,26 +119,28 @@ function aula(id) {
   <a class="voltar" href="#/">← Todos os módulos</a>
   <div class="aula">
     <div>
-      <div class="tela">${v || `<div class="embreve"><img src="img/acenando.webp" alt=""><div><h3>Essa aula tá sendo gravada.</h3><p>Chega aqui em breve. Enquanto isso, segue pelas outras.</p></div></div>`}</div>
+      <div class="tela">${v || (() => { const ts = LIB.get(a.id), f = ts && falta(ts); return `<div class="embreve cont ${f ? '' : 'gravando'}"><img src="img/acenando.webp" alt=""><div><small class="lib-tag">Aula liberada em</small><div class="relogio" data-lib="${ts || 0}">${f || ''}</div><h3 class="gv">🎬 Essa aula tá sendo finalizada.</h3><p>Enquanto isso, segue pelas aulas já liberadas.</p></div></div>` })()}</div>
       <div class="info">
         <div class="mig">Módulo ${m.ordem} · ${esc(m.titulo)} · Aula ${a.ordem}${a.duracao ? ' · ' + esc(a.duracao) : ''}</div>
         <h1>${esc(a.titulo)}</h1>
-        ${a.descricao ? `<p class="desc">${esc(a.descricao)}</p>` : ''}
+        ${v && a.descricao ? `<p class="desc">${esc(a.descricao)}</p>` : ''}
         <div class="acoes-aula">
-          <button class="btn ${feita ? 'feita' : ''}" id="marca">${feita ? '✓ Aula concluída' : 'Marcar como concluída'}</button>
+          ${v ? '' : '<!--'}<button class="btn ${feita ? 'feita' : ''}" id="marca">${feita ? '✓ Aula concluída' : 'Marcar como concluída'}</button>${v ? '' : '-->'}
           ${prox ? `<a class="btn ghost" href="#/aula/${prox.id}">Próxima aula <kbd>→</kbd></a>` : ''}
         </div>
-        ${prompts.length ? `<div class="titulo-sec" style="margin-top:34px"><h2>Prompts da aula</h2><span>copie e cole na IA</span></div><div class="prompts">${prompts.map((x, k) => `<div class="prompt"><header><b>${esc(x.nome || 'Prompt ' + (k + 1))}</b><button class="btn sm" data-cp="${k}">Copiar</button></header><pre>${esc(x.texto)}</pre></div>`).join('')}</div>` : ''}
-        ${guia ? `<div class="titulo-sec" style="margin-top:34px"><h2>Material complementar</h2><span>o resumo da aula, passo a passo</span></div><div class="guia">${md(guia.texto)}</div>` : ''}
-        ${mats.length ? `<div class="titulo-sec" style="margin-top:34px"><h2>Links e materiais da aula</h2></div><div class="materiais">${mats.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>↗</b><span>${esc(x.nome || 'Material')}</span></a>`).join('')}</div>` : ''}
+        ${v && prompts.length ? `<div class="titulo-sec" style="margin-top:34px"><h2>Prompts da aula</h2><span>copie e cole na IA</span></div><div class="prompts">${prompts.map((x, k) => `<div class="prompt"><header><b>${esc(x.nome || 'Prompt ' + (k + 1))}</b><button class="btn sm" data-cp="${k}">Copiar</button></header><pre>${esc(x.texto)}</pre></div>`).join('')}</div>` : ''}
+        ${v && guia ? `<div class="titulo-sec" style="margin-top:34px"><h2>Material complementar</h2><span>o resumo da aula, passo a passo</span></div><div class="guia">${md(guia.texto)}</div>` : ''}
+        ${v && mats.length ? `<div class="titulo-sec" style="margin-top:34px"><h2>Links e materiais da aula</h2></div><div class="materiais">${mats.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>↗</b><span>${esc(x.nome || 'Material')}</span></a>`).join('')}</div>` : ''}
       </div>
     </div>
     <aside class="lista">
       <header><small>Módulo ${m.ordem}</small><h3>${esc(m.titulo)}</h3></header>
-      <ol>${pub(m).map(x => `<li class="${feitas.has(x.id) ? 'ok' : ''} ${temVideo(x) ? '' : 'breve'}"><a href="#/aula/${x.id}" class="${x.id === a.id ? 'atual' : ''}"><span class="ck">${feitas.has(x.id) ? '✓' : ''}</span><span>${esc(x.titulo)}</span><small>${temVideo(x) ? esc(x.duracao) : 'em breve'}</small></a></li>`).join('')}</ol>
+      <ol>${pub(m).map(x => `<li class="${feitas.has(x.id) ? 'ok' : ''} ${temVideo(x) ? '' : 'breve'}"><a href="#/aula/${x.id}" class="${x.id === a.id ? 'atual' : ''}"><span class="ck">${feitas.has(x.id) ? '✓' : ''}</span><span>${esc(x.titulo)}</span><small ${temVideo(x) ? '' : `data-lib="${LIB.get(x.id) || 0}" data-curto="1"`}>${temVideo(x) ? esc(x.duracao) : libTxt(LIB.get(x.id) || 0, 1)}</small></a></li>`).join('')}</ol>
       <div class="outros">${curso.map(mm => { const p = pub(mm)[0]; return p ? `<a href="#/aula/${p.id}" class="${mm.id === m.id ? 'atual' : ''}" title="${esc(mm.titulo)}">${mm.ordem}</a>` : '' }).join('')}</div>
     </aside>
   </div>`;
+  const vr = app.querySelector('video[data-r2]');
+  if (vr) A.videoUrl(vr.dataset.r2).then(u => { vr.src = u }).catch(() => { vr.outerHTML = '<div class="embreve"><div><h3>Não deu pra carregar o vídeo.</h3><p>Atualize a página. Se continuar, fale com o suporte.</p></div></div>' });
   app.querySelectorAll('[data-cp]').forEach(bt => bt.onclick = async () => {
     const t = prompts[+bt.dataset.cp].texto;
     try { await navigator.clipboard.writeText(t) } catch { const ta = document.createElement('textarea'); ta.value = t; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove() }
@@ -135,7 +148,7 @@ function aula(id) {
     setTimeout(() => { bt.textContent = 'Copiar'; bt.classList.remove('feita') }, 1800);
   });
   const b = document.getElementById('marca');
-  b.onclick = async () => {
+  if (b) b.onclick = async () => {
     const novo = !feitas.has(a.id); b.disabled = true;
     try {
       await A.marcar(a.id, novo); novo ? feitas.add(a.id) : feitas.delete(a.id);
