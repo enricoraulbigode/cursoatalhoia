@@ -124,3 +124,8 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--lime);box-s
 .guia h3{color:#c6ff3d;font-size:17px;margin:18px 0 8px}.guia h3:first-child{margin-top:0}
 .guia p{margin:6px 0}.guia ol,.guia ul{margin:6px 0 10px 20px;padding:0}.guia li{margin:4px 0}
 .guia b{color:#f3f5f8}.guia code{background:rgba(198,255,61,.12);color:#c6ff3d;padding:1px 6px;border-radius:6px;font-size:.92em}
+
+.lib-tag{display:block;color:var(--lime);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.relogio{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,5vw,58px);line-height:1.1;margin:4px 0 8px;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 18px #c6ff3d55}
+.embreve .gv{display:none}.embreve.gravando .gv{display:block}.embreve.gravando .lib-tag,.embreve.gravando .relogio{display:none}
+.lista li.breve small{font-variant-numeric:tabular-nums;white-space:nowrap}

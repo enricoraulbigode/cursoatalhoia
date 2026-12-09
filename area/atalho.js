@@ -51,6 +51,11 @@ export const A = {
     if (error) { let m = 'Não deu pra ativar agora.'; try { m = (await error.context.json()).erro || m } catch {} ; throw new Error(m) }
     return data;
   },
+  async videoUrl(chave) {
+    const { data, error } = await sb.functions.invoke('video', { body: { chave } });
+    if (error || !data?.url) throw error || new Error(data?.erro || 'sem url');
+    return data.url;
+  },
   async ehAdmin() {
     if (DEMO) return true;
     const { data } = await sb.rpc('eh_admin'); return !!data;
@@ -115,6 +120,7 @@ export const A = {
 // vídeo: YouTube (não listado), Vimeo, Bunny ou .mp4
 export function embed(url) {
   if (!url) return '';
+  if (/^r2:/.test(url)) return `<video data-r2="${url.slice(3).replace(/"/g,'')}" controls playsinline controlslist="nodownload" disablepictureinpicture oncontextmenu="return false" preload="metadata"></video>`;
   let m = url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
   if (m) return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen title="Aula"></iframe>`;
   m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
