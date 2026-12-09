@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="area/area.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="area/config.js"></script>
+<title>Aulas · Atalho IA</title>
+</head>
+<body>
+<header class="topo">
+  <a class="logo" href="#/"><img src="img/icone.png" alt="">ATALHO <b>IA</b></a>
+  <nav><a href="#/">Início</a><a href="admin.html" id="lkAdmin" hidden>Admin</a><button id="sair">Sair</button></nav>
+</header>
+<main class="wrap" id="app"><div class="carregando">Carregando suas aulas…</div></main>
+<script type="module">
+import { A, embed, esc, avisoDemo, confete } from './area/atalho.js';
+avisoDemo();
+const app = document.getElementById('app');
+const u = await A.usuario();
+if (!u) location.replace('entrar.html');
+document.getElementById('sair').onclick = () => A.sair();
+if (await A.ehAdmin()) document.getElementById('lkAdmin').hidden = false;
+
+let curso = [], feitas = new Set();
+const pub = m => m.aulas.filter(a => a.publicada !== false);
+const temVideo = a => !!embed(a.video_url);
+const todas = () => curso.flatMap(m => pub(m).map(a => ({ ...a, mod: m })));
+
+try {
+  if (!(await A.temAcesso())) {
+    app.innerHTML = `<div class="boas"><div><h1>Seu acesso não está ativo</h1><p>Não encontramos uma compra ativa para <b>${esc(u.email)}</b>. Se você comprou com outro e-mail, entre com ele. Se precisar de ajuda, fale com o suporte.</p><a class="btn" href="index.html#oferta">Ver o curso</a></div></div>`;
+    throw 0;
+  }
+  ;[curso, feitas] = await Promise.all([A.curso(), A.feitas()]);
+  addEventListener('hashchange', rota); rota();
+} catch (e) { if (e) { console.error(e); app.innerHTML = '<div class="carregando">Não deu pra carregar agora. Atualize a página.</div>' } }
+
+function md(t) {
+  const L = esc(t).split('\n'); let h = '', lista = null;
+  const inl = x => x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+  const fecha = () => { if (lista) { h += `</${lista}>`; lista = null } };
+  for (const l of L) {
+    let m;
+    if (m = l.match(/^##+ (.*)/)) { fecha(); h += `<h3>${inl(m[1])}</h3>` }
+    else if (m = l.match(/^\d+\. (.*)/)) { if (lista !== 'ol') { fecha(); h += '<ol>'; lista = 'ol' } h += `<li>${inl(m[1])}</li>` }
+    else if (m = l.match(/^[-•] (.*)/)) { if (lista !== 'ul') { fecha(); h += '<ul>'; lista = 'ul' } h += `<li>${inl(m[1])}</li>` }
+    else if (l.trim()) { fecha(); h += `<p>${inl(l)}</p>` } else fecha();
+  }
+  fecha(); return h;
+}
+function rota() {
+  const m = location.hash.match(/^#\/aula\/(.+)$/);
+  m ? aula(decodeURIComponent(m[1])) : painel();
+  scrollTo({ top: 0 });
+}
+
+function painel() {
+  const lista = todas(), total = lista.length, ok = lista.filter(a => feitas.has(a.id)).length;
+  const pct = total ? Math.round(ok / total * 100) : 0;
+  const prox = lista.find(a => !feitas.has(a.id) && temVideo(a)) || lista.find(a => !feitas.has(a.id)) || lista[0];
+  app.innerHTML = `
+  <section class="boas">
+    <div>
+      <span class="selo">⚡ Aluno Atalho IA</span>
+      <h1 style="margin-top:12px">E aí, ${esc(A.nome(u))}! Bora pegar o atalho.</h1>
+      <p>${ok ? 'Você já concluiu ' + ok + ' de ' + total + ' aulas. Segue o ritmo.' : 'Comece pelo módulo 0: ele mostra o caminho e as ferramentas.'}</p>
+      <div class="resumo">
+        <div class="anel" id="anel"><span>${pct}%</span></div>
+        ${prox ? `<div><small>${ok ? 'Continuar de onde parou' : 'Primeira aula'}</small><a class="btn" href="#/aula/${prox.id}">${esc(prox.titulo)} <kbd>▶</kbd></a></div>` : ''}
+      </div>
+    </div>
+    <img class="boneco" src="img/joinha.webp" alt="">
+  </section>
+  <div class="titulo-sec"><h2>Andares do curso</h2><span>${curso.length} módulos · ${total} aulas</span></div>
+  <div class="mods">${curso.map((m, i) => {
+    const a = pub(m), f = a.filter(x => feitas.has(x.id)).length, p = a.length ? f / a.length * 100 : 0;
+    const alvo = a.find(x => !feitas.has(x.id)) || a[0];
+    return `<a class="mod ${a.length && f === a.length ? 'feito' : ''}" style="--i:${i}" href="${alvo ? '#/aula/' + alvo.id : '#/'}">
+      <span class="num">${m.ordem}</span><h3>${esc(m.titulo)}</h3><p>${esc(m.descricao)}</p>
+      <div class="barra"><i data-w="${p}"></i></div><div class="meta"><span>${a.length} aulas</span><span>${f}/${a.length}</span></div></a>`;
+  }).join('')}</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    app.querySelectorAll('.barra i').forEach(b => b.style.width = b.dataset.w + '%');
+    anima(document.getElementById('anel'), pct);
+  }));
+}
+
+function anima(el, alvo) {
+  if (!el) return; const t0 = performance.now();
+  (function f(t) { const k = Math.min(1, (t - t0) / 1000), v = alvo * (1 - Math.pow(1 - k, 3)); el.style.setProperty('--p', v); if (k < 1) requestAnimationFrame(f) })(t0);
+}
+
+function aula(id) {
+  const lista = todas(), i = lista.findIndex(a => a.id === id);
+  if (i < 0) return painel();
+  const a = lista[i], m = a.mod, prox = lista[i + 1], ant = lista[i - 1], feita = feitas.has(a.id);
+  const v = embed(a.video_url);
+  const mats = Array.isArray(a.materiais) ? a.materiais.filter(x => x && x.url && x.tipo !== 'prompt') : [];
+  const prompts = Array.isArray(a.materiais) ? a.materiais.filter(x => x && x.tipo === 'prompt' && x.texto) : [];
+  const guia = Array.isArray(a.materiais) ? a.materiais.find(x => x && x.tipo === 'guia' && x.texto) : null;
+  app.innerHTML = `
+  <a class="voltar" href="#/">← Todos os módulos</a>
+  <div class="aula">
+    <div>
+      <div class="tela">${v || `<div class="embreve"><img src="img/acenando.webp" alt=""><div><h3>Essa aula tá sendo gravada.</h3><p>Chega aqui em breve. Enquanto isso, segue pelas outras.</p></div></div>`}</div>
+      <div class="info">
+        <div class="mig">Módulo ${m.ordem} · ${esc(m.titulo)} · Aula ${a.ordem}${a.duracao ? ' · ' + esc(a.duracao) : ''}</div>
+        <h1>${esc(a.titulo)}</h1>
+        ${a.descricao ? `<p class="desc">${esc(a.descricao)}</p>` : ''}
+        <div class="acoes-aula">
+          <button class="btn ${feita ? 'feita' : ''}" id="marca">${feita ? '✓ Aula concluída' : 'Marcar como concluída'}</button>
+          ${prox ? `<a class="btn ghost" href="#/aula/${prox.id}">Próxima aula <kbd>→</kbd></a>` : ''}
+        </div>
+        ${prompts.length ? `<div class="titulo-sec" style="margin-top:34px"><h2>Prompts da aula</h2><span>copie e cole na IA</span></div><div class="prompts">${prompts.map((x, k) => `<div class="prompt"><header><b>${esc(x.nome || 'Prompt ' + (k + 1))}</b><button class="btn sm" data-cp="${k}">Copiar</button></header><pre>${esc(x.texto)}</pre></div>`).join('')}</div>` : ''}
+        ${guia ? `<div class="titulo-sec" style="margin-top:34px"><h2>Material complementar</h2><span>o resumo da aula, passo a passo</span></div><div class="guia">${md(guia.texto)}</div>` : ''}
+        ${mats.length ? `<div class="titulo-sec" style="margin-top:34px"><h2>Links e materiais da aula</h2></div><div class="materiais">${mats.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>↗</b><span>${esc(x.nome || 'Material')}</span></a>`).join('')}</div>` : ''}
+      </div>
+    </div>
+    <aside class="lista">
+      <header><small>Módulo ${m.ordem}</small><h3>${esc(m.titulo)}</h3></header>
+      <ol>${pub(m).map(x => `<li class="${feitas.has(x.id) ? 'ok' : ''} ${temVideo(x) ? '' : 'breve'}"><a href="#/aula/${x.id}" class="${x.id === a.id ? 'atual' : ''}"><span class="ck">${feitas.has(x.id) ? '✓' : ''}</span><span>${esc(x.titulo)}</span><small>${temVideo(x) ? esc(x.duracao) : 'em breve'}</small></a></li>`).join('')}</ol>
+      <div class="outros">${curso.map(mm => { const p = pub(mm)[0]; return p ? `<a href="#/aula/${p.id}" class="${mm.id === m.id ? 'atual' : ''}" title="${esc(mm.titulo)}">${mm.ordem}</a>` : '' }).join('')}</div>
+    </aside>
+  </div>`;
+  app.querySelectorAll('[data-cp]').forEach(bt => bt.onclick = async () => {
+    const t = prompts[+bt.dataset.cp].texto;
+    try { await navigator.clipboard.writeText(t) } catch { const ta = document.createElement('textarea'); ta.value = t; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove() }
+    bt.textContent = '✓ Copiado'; bt.classList.add('feita'); const r = bt.getBoundingClientRect(); confete(r.left + r.width / 2, r.top);
+    setTimeout(() => { bt.textContent = 'Copiar'; bt.classList.remove('feita') }, 1800);
+  });
+  const b = document.getElementById('marca');
+  b.onclick = async () => {
+    const novo = !feitas.has(a.id); b.disabled = true;
+    try {
+      await A.marcar(a.id, novo); novo ? feitas.add(a.id) : feitas.delete(a.id);
+      if (novo) { const r = b.getBoundingClientRect(); confete(r.left + r.width / 2, r.top + 10) }
+      if (novo && prox) setTimeout(() => location.hash = '#/aula/' + prox.id, 700); else aula(a.id);
+    } catch { b.disabled = false }
+  };
+}
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea')) return;
+  if (e.key === 'ArrowRight') document.querySelector('.acoes-aula a.btn')?.click();
+});
+</script>
+</body>
+</html>

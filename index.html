@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atalho IA</title>
+<meta name="claude:search" content="Página de vendas do curso Atalho IA, que ensina a ganhar dinheiro com inteligência artificial. Um personagem cartoon sai do computador no topo de um prédio e desce por uma barra de bombeiro conforme a página rola, passando por andares com o conteúdo do curso até a oferta no térreo. Visual escuro com verde-limão, teclas de teclado e luzes de LED.">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, confiante, com humor — fala de igual pra igual.
+   IDEA: um prédio. Todo mundo desce de escada; o aluno desce pela barra de bombeiro (o atalho).
+   PICTURE: o personagem sai do PC na cobertura e escorrega pela barra, andar por andar, até o térreo.
+   COLOUR+TYPE: noite grafite #0e0f13, verde-limão LED #c6ff3d, concreto #1b1d23; Archivo Black + Poppins.
+   LAYOUT: faixa da barra à esquerda, andares empilhados à direita, oferta no térreo. */
+:root{--bg:#0e0f13;--slab:#1b1d23;--slab2:#24272f;--ink:#f3f5f8;--mut:#a9afba;--lime:#c6ff3d;--limeD:#7aa814;--lane:min(26vw,380px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;background:var(--lime);color:#0e0f13;font-weight:700;text-decoration:none;box-shadow:0 6px 0 var(--limeD);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--limeD)}.btn:active{transform:translateY(6px);box-shadow:0 0 0 var(--limeD)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,14px);background:linear-gradient(#0e0f13e6,#0e0f1300)}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo Black";font-size:20px;text-decoration:none}
+.logo img{width:36px;height:36px}.logo b{color:var(--lime);font-weight:400}
+.acoes{display:flex;align-items:center;gap:18px}.aluno{font-size:14px;font-weight:600;color:var(--mut);text-decoration:none}.aluno:hover{color:var(--lime)}
+@media (max-width:520px){.aluno{display:none}}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px;box-shadow:0 4px 0 var(--limeD)}
+.elev{position:fixed;left:max(4vw,14px);top:76px;z-index:39;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:#000c;border:1px solid #2c3038;font:600 13px Poppins;color:var(--mut)}
+.elev span{font-family:"Archivo Black";font-size:22px;color:var(--lime);min-width:2.2ch;text-align:center;text-shadow:0 0 12px #c6ff3d88}
+.elev i{font-style:normal;color:var(--lime);animation:seta 1s infinite}
+@keyframes seta{50%{transform:translateY(3px)}}
+</style>
+<header class="top">
+  <a class="logo" href="#topo"><img src="img/icone.png" alt="">ATALHO <b>IA</b></a>
+  <nav class="acoes"><a class="aluno" href="entrar.html">Já sou aluno</a><a class="btn" href="#oferta">Quero entrar</a></nav>
+</header>
+<div class="elev" aria-hidden="true">Andar <span id="andar">C</span><i>▼</i></div>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:start center;padding:clamp(96px,14vh,150px) max(5vw,16px) 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/cenario.webp) center bottom/cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 30%,#0e0f13b0,#0e0f13 78%),linear-gradient(#0e0f1300 60%,#0e0f13)}
+.hero .txt{position:relative;z-index:35;max-width:860px;text-align:center}
+.tag{display:inline-block;padding:6px 14px;border-radius:99px;border:1px solid #c6ff3d66;color:var(--lime);font-size:14px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,6vw,72px)}
+.hero p b{color:#fff;font-weight:700}.hero p b:first-child{color:var(--lime)}
+.hero p{font-size:clamp(16px,1.7vw,19px);color:#c4c9d1;max-width:620px;margin:18px auto 28px}
+.hero .preco{display:block;margin-top:14px;color:var(--mut);font-size:14px}
+.teclas{position:absolute;inset:0;z-index:0;pointer-events:none}
+.teclas i{position:absolute;left:var(--x);top:var(--y);font:700 15px Poppins;font-style:normal;color:#cfd4dc;padding:10px 14px;min-width:46px;text-align:center;border-radius:10px;background:linear-gradient(#2a2e37,#1b1e25);box-shadow:0 6px 0 #0c0d11,inset 0 1px 0 #4a505c;transform:translateY(calc(var(--s,0)*var(--v)*-1px)) rotate(var(--r));opacity:.75}
+.teclas i:nth-child(2),.teclas i:nth-child(4){color:#0e0f13;background:var(--lime);box-shadow:0 6px 0 var(--limeD)}
+@media(max-width:700px){.teclas{display:none}}
+.chao{position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--slab);border-top:3px solid var(--lime);box-shadow:0 -6px 24px #c6ff3d55}
+.furo{position:absolute;bottom:0;right:calc(var(--lane)/2 - 34px);width:68px;height:22px;background:#000;border-radius:50%/40%;box-shadow:inset 0 6px 10px #000}
+.rolar{margin-top:26px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:6px}
+.rolar::after{content:"";width:2px;height:34px;background:linear-gradient(var(--lime),transparent);animation:desce 1.4s infinite}
+@keyframes desce{from{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}to{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<section class="hero" id="topo">
+  <div class="txt">
+    <span class="tag">⚡ Curso Atalho IA</span>
+    <h1>Todo mundo desce de escada. Você vai pegar o atalho.</h1>
+    <p>Aprenda a <b>ganhar dinheiro com inteligência artificial</b> no PC, no notebook e até no celular. <b>Aulas curtas, prompts prontos</b> e o <b>caminho exato</b>, sem enrolação.</p>
+    <a class="btn" href="#oferta">Quero o atalho · R$&nbsp;197</a>
+    <span class="preco">Acesso imediato · 7 dias de garantia</span>
+    <div class="rolar">Role pra descer</div>
+  </div>
+  <div class="teclas" aria-hidden="true"><i style="--x:7%;--y:22%;--r:-14deg;--v:0.35">Ctrl</i><i style="--x:88%;--y:18%;--r:12deg;--v:0.55">⚡</i><i style="--x:82%;--y:58%;--r:-8deg;--v:0.25">Enter</i><i style="--x:12%;--y:62%;--r:10deg;--v:0.45">IA</i><i style="--x:70%;--y:8%;--r:6deg;--v:0.3">Tab</i><i style="--x:24%;--y:10%;--r:-6deg;--v:0.5">Alt</i><i style="--x:93%;--y:40%;--r:-12deg;--v:0.4">⌘</i><i style="--x:3%;--y:42%;--r:8deg;--v:0.6">Esc</i></div><div class="chao"></div><div class="furo"></div>
+</section>
+
+<style>
+.predio{position:relative;background:repeating-linear-gradient(90deg,#111318 0 120px,#13151b 120px 240px)}
+.poco{position:absolute;top:0;bottom:0;right:0;width:var(--lane);background:linear-gradient(90deg,#0b0c10,#15171d 30%,#15171d 70%,#0b0c10);border-left:1px solid #22252d;pointer-events:none}
+.poco::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12px 50%,#2b2f38 2.5px,transparent 3px) 0 0/100% 90px,radial-gradient(circle at calc(100% - 12px) 50%,#2b2f38 2.5px,transparent 3px) 0 0/100% 90px}
+.barra{position:fixed;left:0;top:0;width:var(--pw,10px);border-radius:2px;background:linear-gradient(90deg,#c2c2c4 0,#c4c4c6 30%,#d4d4d4 36%,#fff 40%,#fff 68%,#ececee 73%,#bfbfc1 80%,#bcbcbe 100%);box-shadow:0 0 14px #c6ff3d1f;z-index:29;pointer-events:none;display:none}
+.andar{position:relative;min-height:92vh;padding:clamp(56px,9vh,96px) calc(var(--lane) + 2vw) clamp(56px,9vh,96px) max(5vw,16px);border-top:18px solid var(--slab);display:grid;align-content:center}
+.andar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--lime);box-shadow:0 0 18px var(--lime);opacity:.85}
+.andar::after{content:"";position:absolute;top:-18px;right:calc(var(--lane)/2 - 30px);width:60px;height:18px;background:#000;border-radius:40%}
+.num{position:absolute;right:calc(var(--lane) + 1vw);top:30px;font-family:"Archivo Black";font-size:clamp(70px,12vw,170px);line-height:1;color:transparent;-webkit-text-stroke:2px #2c3038;pointer-events:none}
+.placa{position:absolute;right:calc(var(--lane) + 1vw);top:22px;font:600 12px Poppins;color:var(--lime);padding:5px 10px;border-radius:6px;background:#0e0f13;border:1px solid #c6ff3d44;letter-spacing:.02em}
+.num{top:54px!important}
+.andar h2{font-size:clamp(30px,4.2vw,50px);max-width:760px}
+.andar .lead{font-size:17px;color:#cfd4dc;max-width:640px;margin:16px 0 0}
+.rev{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.in .rev{opacity:1;transform:none}.in .rev.d1{transition-delay:.1s}.in .rev.d2{transition-delay:.2s}.in .rev.d3{transition-delay:.3s}
+</style>
+<main class="predio" id="predio">
+  <div class="poco" aria-hidden="true"></div>
+
+  <style>
+  .duelo{display:grid;gap:22px;margin-top:38px;max-width:760px}
+  .linha{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center}
+  .linha b{font-size:15px}.linha small{color:var(--mut);font-size:14px;white-space:nowrap}
+  .trilho{height:20px;border-radius:99px;background:#1f222a;overflow:hidden}
+  .trilho i{display:block;height:100%;width:0;border-radius:inherit}
+  .escada i{background:repeating-linear-gradient(90deg,#5a606b 0 18px,#474c56 18px 22px);transition:width 4.5s linear}
+  .atalho i{background:var(--lime);box-shadow:0 0 16px var(--lime);transition:width .6s cubic-bezier(.2,.9,.2,1) .3s}
+  .in .escada i{width:100%}.in .atalho i{width:100%}
+  @media(max-width:600px){.linha{grid-template-columns:1fr auto}.linha .trilho{grid-column:1/-1;order:3}}
+  </style>
+  <section class="andar" data-andar="7">
+    <span class="num">7</span><span class="placa">7º andar · O problema</span>
+    <h2 class="rev">O problema não é falta de conteúdo. É excesso de escada.</h2>
+    <p class="lead rev d1">Curso de 80 horas, teoria sem fim, vídeo de "mentalidade"… e na segunda-feira você ainda não sabe o que fazer. Aqui é o contrário: cada aula tem um objetivo e você aplica na hora.</p>
+    <div class="duelo rev d2">
+      <div class="linha escada"><b>Pela escada</b><div class="trilho"><i></i></div><small>80h de teoria</small></div>
+      <div class="linha atalho"><b>Pelo atalho</b><div class="trilho"><i></i></div><small>aulas de 5 a 12 min</small></div>
+    </div>
+  </section>
+
+  <style>
+  .teclado{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:38px;max-width:900px}
+  .tecla{position:relative;padding:16px 16px 22px;border-radius:14px;background:#22252d;box-shadow:0 8px 0 #121419,inset 0 1px 0 #3a3f49;transform:translateY(0);transition:transform .18s,box-shadow .18s,background .18s}
+  .tecla small{display:block;color:var(--mut);font-size:12px;font-weight:600;margin-bottom:6px}
+  .tecla b{font-size:16px;line-height:1.3}
+  .in .tecla{animation:aperta .5s calc(var(--i)*.09s + .3s) both}
+  @keyframes aperta{40%{transform:translateY(7px);box-shadow:0 1px 0 #121419;background:#2b3a12}100%{transform:none}}
+  .tecla:hover{transform:translateY(5px);box-shadow:0 3px 0 #121419;background:#2b3a12}
+  .tecla.mais{background:var(--lime);color:#0e0f13;box-shadow:0 8px 0 var(--limeD)}.tecla.mais small{color:#3d5208}
+  </style>
+  <section class="andar" data-andar="6">
+    <span class="num">6</span><span class="placa">6º andar · Os caminhos</span>
+    <h2 class="rev">Escolha o seu atalho. São vários caminhos pra ganhar dinheiro com IA.</h2>
+    <p class="lead rev d1">Você não precisa fazer tudo. Escolhe um, aplica e começa a faturar. Depois, se quiser, aprende o próximo.</p>
+    <div class="teclado" id="teclado"></div>
+  </section>
+
+
+  <style>
+  .led{position:relative;overflow:hidden;border-top:18px solid var(--slab);background:#07080a;padding:16px 0;margin-right:var(--lane)}
+  .led::before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff08 1px,transparent 1.5px) 0 0/5px 5px;pointer-events:none}
+  .faixa{display:flex;gap:42px;width:max-content;animation:corre 38s linear infinite;font:700 clamp(20px,2.6vw,30px) "Archivo Black",sans-serif;color:var(--lime);text-shadow:0 0 10px #c6ff3d99,0 0 24px #c6ff3d44;white-space:nowrap}
+  .faixa span::after{content:"⚡";margin-left:42px;color:#fff;text-shadow:none;opacity:.5}
+  @keyframes corre{to{transform:translateX(-50%)}}
+  </style>
+  <div class="led" aria-label="Ferramentas usadas no curso"><div class="faixa" id="faixa"></div></div>
+
+  <style>
+  .duas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;margin-top:38px;align-items:start;max-width:1000px}
+  .term{border-radius:14px;background:#08090c;border:1px solid #2a2e36;overflow:hidden;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+  .term header{display:flex;gap:6px;padding:10px 12px;background:#15171d}.term header i{width:11px;height:11px;border-radius:50%;background:#3a3f49}
+  .term pre{margin:0;padding:18px;min-height:220px;white-space:pre-wrap;color:#dfe4ea}.term pre em{font-style:normal;color:var(--lime)}
+  .cursor{display:inline-block;width:8px;height:1.1em;background:var(--lime);vertical-align:-3px;animation:pisca 1s steps(1) infinite}
+  @keyframes pisca{50%{opacity:0}}
+  .lista{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .lista li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+  .lista li::before{content:"⚡";display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#1f2a0c;color:var(--lime);font-size:15px}
+  .lista b{display:block}.lista span{color:var(--mut);font-size:15px}
+  @media(max-width:860px){.duas{grid-template-columns:1fr}}
+  </style>
+  <section class="andar" data-andar="5">
+    <span class="num">5</span><span class="placa">5º andar · O que vem pronto</span>
+    <h2 class="rev">Você não começa do zero. Começa com tudo pronto.</h2>
+    <div class="duas">
+      <div class="term rev d1"><header><i></i><i></i><i></i></header><pre id="prompt"></pre></div>
+      <ul class="lista rev d2">
+        <li><div><b>Prompts prontos</b><span>Copiar, colar e adaptar. Os mesmos que eu uso com clientes.</span></div></li>
+        <li><div><b>Skills para a IA</b><span>Instruções que fazem a IA trabalhar no seu padrão, sempre.</span></div></li>
+        <li><div><b>Modelos de mensagem</b><span>Pra abordar, fazer follow-up e fechar sem parecer robô.</span></div></li>
+        <li><div><b>Tabela de preços</b><span>Quanto cobrar por cada serviço, sem chutar.</span></div></li>
+        <li><div><b>Aulas curtas, gravando a tela</b><span>Você vê exatamente onde clicar.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <style>
+  .video{position:relative;margin-top:34px;max-width:860px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:url(img/cenario.webp) center/cover;border:2px solid #2c3038;box-shadow:0 30px 60px #0008}
+  .video::before{content:"";position:absolute;inset:0;background:#0e0f13a8}
+  .video img{position:absolute;right:6%;bottom:0;height:88%}
+  .play{position:absolute;left:8%;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:16px;font-weight:600}
+  .play i{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--lime);color:#0e0f13;font-style:normal;font-size:26px;box-shadow:0 0 0 10px #c6ff3d33;animation:pulsa 1.8s infinite}
+  @keyframes pulsa{50%{box-shadow:0 0 0 18px #c6ff3d10}}
+  .nota{font-size:13px;color:var(--mut);margin-top:10px}
+  </style>
+  <section class="andar" data-andar="4">
+    <span class="num">4</span><span class="placa">4º andar · Apresentação</span>
+    <h2 class="rev">Em 2 minutos você entende tudo o que tem lá dentro.</h2>
+    <div class="video rev d1"><img src="img/acenando.webp" alt="Personagem do Atalho IA acenando"><div class="play"><i>▶</i><span>Assista à apresentação</span></div></div>
+    <p class="nota">O vídeo de apresentação entra aqui assim que for gravado.</p>
+  </section>
+
+  <style>
+  .lados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:38px;max-width:900px}
+  .lado{padding:24px;border-radius:16px;background:var(--slab2)}
+  .lado h3{font-size:22px;margin-bottom:14px}.lado ul{margin:0;padding-left:20px;display:grid;gap:8px;color:#d5d9e0}
+  .lado.nao{background:transparent;border:1px dashed #3a3f49}.lado.nao h3{color:var(--mut)}
+  @media(max-width:700px){.lados{grid-template-columns:1fr}}
+  </style>
+  <section class="andar" data-andar="3">
+    <span class="num">3</span><span class="placa">3º andar · Pra quem é</span>
+    <h2 class="rev">Pra quem é o Atalho IA</h2>
+    <div class="lados">
+      <div class="lado rev d1"><h3>✓ É pra você se…</h3><ul><li>quer uma renda extra ou viver do computador</li><li>não sabe programar e acha que precisa</li><li>já tentou outros cursos e travou na prática</li><li>tem pouco tempo e quer ir direto ao que funciona</li></ul></div>
+      <div class="lado nao rev d2"><h3>✗ Não é pra você se…</h3><ul><li>procura dinheiro fácil sem aplicar nada</li><li>quer só assistir e não colocar a mão na massa</li><li>prefere 80 horas de teoria</li></ul></div>
+    </div>
+  </section>
+
+  <style>
+  .quem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:30px;align-items:end;max-width:1000px;margin-top:10px}
+  .quem img{width:100%;max-width:360px;justify-self:center;filter:drop-shadow(0 20px 30px #000a)}
+  @media(max-width:760px){.quem{grid-template-columns:1fr}.quem img{max-width:240px}}
+  </style>
+  <section class="andar" data-andar="2">
+    <span class="num">2</span><span class="placa">2º andar · Quem ensina</span>
+    <div class="quem">
+      <div>
+        <h2 class="rev">Quem vai te mostrar o atalho</h2>
+        <p class="lead rev d1">Eu sou o Enrico, dono de uma agência que cria sites, sistemas, agentes de IA e conteúdo para empresas. Tudo o que está no curso é o que eu faço no dia a dia, com clientes de verdade, usando IA do começo ao fim.</p>
+        <p class="lead rev d2">Eu não vou aparecer: quem te guia é esse cara aqui do lado. Mas a tela é a minha, e o método também.</p>
+      </div>
+      <img class="rev d2" src="img/cruzados.webp" alt="Personagem do Atalho IA de braços cruzados">
+    </div>
+  </section>
+
+  <style>
+  .oferta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;margin-top:38px;max-width:1000px;align-items:start}
+  .card{padding:30px;border-radius:20px;background:linear-gradient(160deg,#1d2410,#15171d 55%);border:2px solid var(--lime);box-shadow:0 0 50px #c6ff3d22}
+  .valor{font-family:"Archivo Black";font-size:clamp(52px,7vw,78px);line-height:1;color:var(--lime);white-space:nowrap}
+  .valor small{font-size:.32em;color:var(--ink);margin-right:6px}
+  .card p{color:var(--mut);margin:8px 0 22px}.btn.enter{justify-content:space-between;border-radius:16px;min-height:72px;box-shadow:0 9px 0 var(--limeD),0 0 40px #c6ff3d44}.btn.enter:hover{box-shadow:0 5px 0 var(--limeD),0 0 50px #c6ff3d66;transform:translateY(4px)}.btn.enter:active{transform:translateY(9px);box-shadow:0 0 0 var(--limeD)}.btn.enter kbd{font:700 13px Poppins;padding:6px 10px;border-radius:8px;background:#0e0f1318;border:1.5px solid #0e0f1355}.card .btn{width:100%;justify-content:center;font-size:18px;min-height:60px}
+  .selos{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:13px;color:var(--mut)}
+  .inclui{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .inclui li{padding:14px 16px;border-radius:12px;background:var(--slab2);display:flex;gap:10px}.inclui li::before{content:"✓";color:var(--lime);font-weight:700}
+  .garantia{margin-top:18px;padding:18px;border-radius:14px;border:1px dashed #c6ff3d77;font-size:15px}
+  @media(max-width:860px){.oferta{grid-template-columns:1fr}}
+  </style>
+  <section class="andar" data-andar="1" id="oferta">
+    <span class="num">1</span><span class="placa">1º andar · A oferta</span>
+    <h2 class="rev">Tudo isso num pagamento único.</h2>
+    <div class="oferta">
+      <ul class="inclui rev d1">
+        <li>Todos os módulos: sites, sistemas, SaaS, agentes de IA, prospecção, social media, tráfego, infoprodutos, e-commerce (estoque próprio e dropshipping), vídeos, canal dark e TikTok Shop</li>
+        <li>Pack de prompts e skills prontos</li>
+        <li>Modelos de mensagem e tabela de preços</li>
+        <li>Acesso imediato à área de membros</li>
+              </ul>
+      <div class="rev d2">
+        <div class="card">
+          <div class="valor"><small>R$</small>197</div>
+          <p>Pagamento único · à vista ou parcelado no cartão</p>
+          <a class="btn enter" href="https://buy.stripe.com/00wdRa5mc9Jy6TD8N00Jq00" id="comprar"><span>Quero entrar no Atalho IA</span><kbd>Enter ↵</kbd></a>
+          <div class="selos"><span>🔒 Pagamento seguro via Stripe</span><span>⚡ Acesso imediato</span></div>
+        </div>
+        <div class="garantia"><b>Garantia de 7 dias.</b> Entrou, assistiu e achou que não é pra você? Pede o reembolso em até 7 dias e recebe 100% de volta, sem perguntas.</div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .terreo{position:relative;padding:clamp(70px,10vh,110px) calc(var(--lane) + 2vw) 60px max(5vw,16px);border-top:18px solid var(--slab);background:linear-gradient(#14161c,#0e0f13)}
+  .terreo::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--lime);box-shadow:0 0 18px var(--lime)}
+  .pouso{position:absolute;bottom:0;right:max(0px,calc(var(--lane)/2 - 70px));width:min(140px,var(--lane));height:18px;border-radius:50%;background:radial-gradient(#c6ff3d55,transparent 70%)}
+  .terreo h2{font-size:clamp(30px,4.2vw,50px);max-width:760px}
+  .faq{max-width:760px;margin-top:34px;display:grid;gap:10px}
+  details{border-radius:12px;background:var(--slab)}summary{cursor:pointer;padding:16px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+  details p{margin:0;padding:0 18px 18px;color:#cfd4dc}
+  .fim{margin-top:40px}
+  footer{padding:30px max(5vw,16px);border-top:1px solid #22252d;color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  </style>
+  <section class="terreo" id="terreo" data-andar="T">
+    <div class="pouso" id="pouso"></div>
+    <h2>Pronto. Você chegou no térreo antes de todo mundo.</h2>
+    <div class="faq">
+      <details><summary>Preciso saber programar?</summary><p>Não. A IA escreve o código. Você aprende a pedir do jeito certo, conferir e publicar.</p></details>
+      <details><summary>Preciso de um computador potente?</summary><p>Não. Qualquer PC ou notebook que abre o navegador já resolve. Algumas partes dá pra fazer pelo celular.</p></details>
+      <details><summary>As ferramentas são pagas?</summary><p>Dá pra começar só com ferramentas gratuitas. As pagas são opcionais e só fazem sentido quando você já estiver faturando.</p></details>
+      <details><summary>Quando recebo o acesso?</summary><p>Assim que o pagamento é aprovado, você recebe o login da área de membros no seu e-mail.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir o reembolso e recebe 100% do valor de volta.</p></details>
+    </div>
+    <div class="fim"><a class="btn" href="https://buy.stripe.com/00wdRa5mc9Jy6TD8N00Jq00">Pegar o atalho · R$&nbsp;197</a></div>
+  </section>
+</main>
+<footer><span>⚡ Atalho IA</span><a href="entrar.html" style="color:var(--mut)">Área do aluno</a><span>Resultados dependem da aplicação de cada aluno. Não prometemos ganhos.</span></footer>
+
+<style>
+.heroi{position:fixed;left:0;top:0;z-index:30;pointer-events:none;will-change:transform}
+.heroi canvas{position:absolute;inset:0;width:100%;height:100%}
+.vento{position:absolute;inset:5% 10% 10%;opacity:0;pointer-events:none}
+.vento i{position:absolute;width:2px;border-radius:2px;background:linear-gradient(transparent,#c6ff3daa,transparent)}
+.poeira{position:absolute;left:10%;right:10%;bottom:6%;height:14%;border-radius:50%;background:radial-gradient(#c6ff3d66,transparent 65%);opacity:0;transform:scale(.4);transition:opacity .35s,transform .45s}
+.heroi.pousou .poeira{opacity:1;transform:scale(1.2)}
+@media(max-width:700px){:root{--lane:108px}.hero h1{font-size:clamp(30px,8.6vw,40px)}.hero p{margin:14px auto 20px}.rolar{display:none}.tag{margin-bottom:12px}.num{opacity:.5}.andar,.terreo{padding-right:116px}.num{right:112px}.elev{left:auto;right:6px;bottom:10px;top:auto;padding:5px 8px;font-size:0;gap:4px}.elev span{font-size:18px}.elev{top:auto;bottom:14px}}
+</style>
+<div class="barra" id="barraA" aria-hidden="true"></div><div class="barra" id="barraB" aria-hidden="true"></div><div class="heroi" id="heroi" aria-hidden="true"><div class="vento" id="vento"></div><canvas id="cv"></canvas><div class="poeira"></div></div>
+
+<script>
+{
+const caminhos=[['01','Sites e sistemas para empresas'],['02','SaaS e aplicativos'],['03','Agentes de IA'],['04','Prospecção que fecha'],['05','Social media com IA'],['06','Tráfego pago'],['07','Infoprodutos'],['08','E-commerce: estoque próprio e dropshipping'],['09','Criação e edição de vídeos'],['10','Canal dark'],['11','TikTok Shop com IA'],['12','Cobrar e entregar']];
+document.getElementById('teclado').innerHTML=caminhos.map(([n,t],i)=>`<div class="tecla" style="--i:${i}"><small>Caminho ${n}</small><b>${t}</b></div>`).join('');
+
+/* revelações reversíveis */
+const pre=document.getElementById('prompt');
+const txt='> Crie um site completo para a <em>Barbearia do Zé</em>,\n  sem site, em Balneário Camboriú.\n  Use as cores do logo, animações no scroll\n  e botão de agendamento no WhatsApp.\n\n<em>✓ Site criado</em>\n<em>✓ Publicado na Vercel</em>\n<em>✓ Pronto pra mandar pro cliente</em>';
+let tipo=null;
+function digita(){clearInterval(tipo);let i=0;tipo=setInterval(()=>{if(txt[i]==='<'){i=txt.indexOf('>',i)+1}else i++;pre.innerHTML=txt.slice(0,i)+'<span class="cursor"></span>';if(i>=txt.length)clearInterval(tipo)},28)}
+const obs=new IntersectionObserver(es=>{for(const e of es){e.target.classList.toggle('in',e.isIntersecting);if(e.target.contains(pre)){if(e.isIntersecting)digita();else{clearInterval(tipo);pre.innerHTML=''}}}},{threshold:.25});
+document.querySelectorAll('.andar,.terreo').forEach(s=>obs.observe(s));
+
+/* personagem em vídeo (quadro a quadro, controlado pela rolagem): levanta → corre → pula na barra → desce girando → pousa → joinha */
+document.getElementById('faixa').innerHTML=(()=>{const t=['Claude','ChatGPT','Google Flow','Canva','CapCut','GitHub','Vercel','Supabase','Stripe','ElevenLabs','Higgsfield','WhatsApp Business'].map(x=>`<span>${x}</span>`).join('');return t+t})();
+const H=document.getElementById('heroi'),cv=document.getElementById('cv'),cx=cv.getContext('2d'),V=document.getElementById('vento'),hero=document.querySelector('.hero'),pouso=document.getElementById('pouso'),andar=document.getElementById('andar'),root=document.documentElement,BA=document.getElementById('barraA'),BB=document.getElementById('barraB'),TC=document.querySelector('.teclas');
+V.innerHTML=Array.from({length:7},(_,k)=>`<i style="left:${8+k*13}%;top:${(k*37)%55}%;height:${60+(k*29)%70}px"></i>`).join('');
+const PX={"v1": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.7986, 0.7972, 0.7986, 0.7972, 0.7972, 0.7972, 0.7972, 0.7972, 0.7972, 0.7986, 0.7972, 0.7972, 0.7972, 0.8, 0.7972, 0.7972, 0.8, 0.8, 0.7972, 0.7972, 0.8056, 0.8028, 0.7972, 0.7972, 0.7972, 0.7972, 0.7972, 0.8, 0.8097, 0.8111, 0.8125, 0.8097, 0.8097, 0.8097, 0.8097, 0.8097, 0.8083, 0.8083, 0.8083, 0.8083, 0.8083, 0.8083, 0.8083, 0.8083, 0.8097, 0.8069, 0.8056, 0.8042, 0.8069, 0.8069, 0.8056, 0.8083, 0.8097, 0.8097, 0.8097, 0.8083, 0.8097, 0.8111, 0.8111, 0.8097, 0.8111], "v2": [0.5111, 0.5086, 0.5136, 0.5136, 0.5136, 0.5136, 0.484, 0.4864, 0.4864, 0.4914, 0.4938, 0.5062, 0.5086, 0.5037, 0.5185, 0.5086, 0.4914, 0.4914, 0.4914, 0.4938, 0.4914, 0.4938, 0.4914, 0.5086, 0.4914, 0.4914, 0.4889, 0.5111, 0.516, 0.516, 0.516, 0.4889, 0.516, 0.5136, 0.5037, 0.5086, 0.5136, 0.5136, 0.5136, 0.5111, 0.5111, 0.4815, 0.4815, 0.4815, 0.484, 0.484, 0.4963, 0.5062, 0.5136, 0.516, 0.5111, 0.5062, 0.5111, 0.4938, 0.5037, 0.4889, 0.4914, 0.4988, 0.5062, 0.516, 0.5185, 0.5185, 0.5185, 0.5136, 0.516, 0.516, 0.516, 0.516, 0.5012, 0.5111, 0.5111, 0.4963, 0.484, 0.4815, 0.4815, 0.4815, 0.484, 0.4864, 0.4988, 0.5062, 0.5136, 0.5136, 0.516, 0.5062, 0.5136, 0.5136, 0.5136, 0.5136, 0.5136, 0.5136, 0.5136, 0.5136, 0.5136, 0.5136, 0.5136], "v3": [0.5136, 0.5136, 0.5136, 0.5136, 0.5062, 0.5136, 0.5136, 0.5136, 0.5086, 0.5136, 0.5086, 0.516, 0.5136, 0.5037, 0.5086, 0.5086, 0.5062, 0.5086, 0.5062, 0.4938, 0.4889, 0.4988, 0.5037, 0.5136, 0.5086, 0.5136, 0.5136, 0.5136, 0.5136, 0.5136, 0.5136, 0.5136, 0.5111, 0.5037, 0.4963, 0.5136, 0.4864, 0.4864, 0.4864, 0.4864, 0.4864, 0.4889, 0.4988, 0.521, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235, 0.5235]}, N=95;
+const F={v1:[],v2:[],v3:[]};
+function carrega(v){return new Promise(ok=>{let n=0;for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{if(++n===N)ok()};im.src=`img/v/${v}_${String(i).padStart(3,'0')}.webp`;F[v][i]=im}})}
+carrega('v1').then(()=>carrega('v2')).then(()=>carrega('v3'));
+let ultY=scrollY,vel=0,ult='',btnL=0;
+function mede(){const vh=innerHeight,mob=root.clientWidth<700,H2=mob?230:Math.min(vh*.58,520),H1=H2*1536/1820;
+  hero.style.minHeight='';const hr=hero.getBoundingClientRect(),txt=hero.querySelector(mob?'.preco':'.txt p'),b=hero.querySelector('.txt .btn');
+  const fundo=txt.getBoundingClientRect().bottom-hr.top;
+  hero.style.minHeight=Math.max(vh,Math.ceil(fundo+.88*H1+40))+'px';
+  btnL=b.getBoundingClientRect().left}
+addEventListener('resize',mede);addEventListener('load',mede);document.fonts&&document.fonts.ready.then(mede);mede();
+const lerp=(a,b,t)=>a+(b-a)*t,cl=t=>Math.max(0,Math.min(1,t)),ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+function pega(v,i){for(let d=0;d<N;d++){const a=F[v][(i+d)%N];if(a&&a.complete&&a.naturalWidth)return a}return null}
+function desenha(v,i,w,h){const key=v+i+'|'+w+'|'+h;if(key===ult)return;const im=pega(v,i);if(!im)return;ult=key;
+  const dpr=Math.min(devicePixelRatio||1,2);const W=Math.round(w*dpr),Hh=Math.round(h*dpr);if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh}
+  cx.clearRect(0,0,W,Hh);cx.drawImage(im,0,0,W,Hh)}
+function seg(el,x,top,bot){if(bot-top<2){el.style.display='none';return}el.style.display='block';el.style.transform=`translate(${x}px,${top}px)`;el.style.height=(bot-top)+'px'}
+function quadro(){
+  const y=scrollY,vh=innerHeight,vw=root.clientWidth,mob=vw<700;
+  const lane=mob?108:Math.min(vw*.26,380),barraX=vw-lane/2;
+  const H2=mob?230:Math.min(vh*.58,520),H1=H2*1536/1820;
+  root.style.setProperty('--lane',lane+'px');
+  const heroH=hero.offsetHeight,chaoHero=heroH-22-y,alvo=vh*.12;
+  // fim do vídeo 1 calculado para emendar exatamente no vídeo 2
+  const A=Math.max(120,heroH-22-.93*H1-.072*H2-alvo);
+  const fim=root.scrollHeight-vh,chao=pouso.getBoundingClientRect().top,kfim=cl(1-(fim-y)/(vh*.8));
+  let v,i,w,h,x,t,pousou=false;
+  if(y<A){v='v1';i=Math.min(N-1,Math.floor(y/A*N));h=H1;w=h*16/9;t=chaoHero-.93*h;x=barraX-PX.v1[i]*w;
+    if(!mob&&btnL){const off=Math.min(0,(btnL-24)-(barraX-PX.v1[0]*w+.4*w));x+=off*(1-ease(cl(i/50)))}}
+  else if(kfim<=0){v='v2';i=Math.floor((y-A)/7)%N;h=H2;w=h*9/16;t=alvo;x=barraX-PX.v2[i]*w}
+  else{v='v3';i=Math.min(N-1,Math.floor(kfim*N));h=H2;w=h*9/16;t=lerp(alvo,chao-h*.9,ease(cl(kfim*1.6)));x=barraX-PX.v3[i]*w;pousou=i>58}
+  H.style.width=w+'px';H.style.height=h+'px';
+  desenha(v,i,w,h);
+  // uma barra só, contínua, atrás do personagem (a barra do vídeo foi apagada quadro a quadro)
+  const pw=Math.max(6,H2*9/16*13/405);root.style.setProperty('--pw',pw.toFixed(1)+'px');
+  seg(BA,barraX-pw/2,Math.max(-y,0),Math.min(chao,vh+10));BB.style.display='none';
+  H.classList.toggle('pousou',pousou);
+  vel=lerp(vel,Math.abs(y-ultY),.2);ultY=y;
+  V.style.opacity=v==='v2'?cl(vel/25):0;
+  H.style.transform=`translate(${x.toFixed(1)}px,${t.toFixed(1)}px)`;
+  if(TC)TC.style.setProperty('--s',Math.min(y,heroH));
+  let nome='C';document.querySelectorAll('[data-andar]').forEach(s=>{if(s.getBoundingClientRect().top<vh*.45)nome=s.dataset.andar});
+  if(andar.textContent!==nome)andar.textContent=nome;
+  requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+}
+</script>
+</body>
+</html>

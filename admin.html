@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="area/area.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="area/config.js"></script>
+<title>Admin · Atalho IA</title>
+<style>
+.abas{display:flex;gap:8px;margin-bottom:22px}
+.abas button{padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--slab);font-weight:600;cursor:pointer;color:var(--mut)}
+.abas button.on{background:var(--lime);color:#0e0f13;border-color:var(--lime)}
+.bloco{border:1px solid var(--line);border-radius:16px;background:var(--slab);margin-bottom:14px;overflow:hidden}
+.bloco>header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.bloco>header .num{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--slab2);font-family:"Archivo Black";color:var(--lime)}
+.bloco>header h3{flex:1;font-size:16px}
+.linha{display:grid;grid-template-columns:30px 1fr auto auto;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid #1f222a;font-size:14px}
+.linha:last-child{border-bottom:0}
+.linha .st{font-size:12px;padding:3px 9px;border-radius:99px;background:#2a2e37;color:var(--mut)}
+.linha .st.v{background:#c6ff3d1f;color:var(--lime)}
+.linha .st.o{background:#ff6b6b1f;color:var(--erro)}
+.ic{background:var(--slab2);border:1px solid var(--line);border-radius:8px;min-width:32px;height:32px;cursor:pointer;color:var(--mut)}
+.ic:hover{color:var(--lime);border-color:var(--lime)}
+dialog{width:min(620px,94vw);border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:0}
+dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+dialog form{padding:22px}
+dialog h2{font-size:20px;margin-bottom:16px}
+.dupla{display:grid;grid-template-columns:1fr 140px;gap:12px}
+.rod{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.prev{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;position:relative;margin-bottom:16px}
+.prev iframe,.prev video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dica{font-size:12px;color:var(--mut);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:12px}
+.add{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.add input{flex:1 1 220px}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="logo" href="aulas.html"><img src="img/icone.png" alt="">ATALHO <b>IA</b> <span class="selo" style="margin-left:6px">admin</span></a>
+  <nav><a href="aulas.html">Ver como aluno</a><button id="sair">Sair</button></nav>
+</header>
+<main class="wrap">
+  <div class="abas"><button class="on" data-t="aulas">Aulas</button><button data-t="alunos">Alunos</button></div>
+  <section id="tAulas"></section>
+  <section id="tAlunos" hidden></section>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="fa">
+  <h2 id="dt">Editar aula</h2>
+  <div class="prev" id="prev" hidden></div>
+  <div class="campo"><label>Título</label><input id="aT" type="text" required></div>
+  <div class="campo"><label>Link do vídeo</label><input id="aV" type="url" placeholder="https://youtu.be/... (não listado)"><p class="dica">YouTube não listado, Vimeo, Bunny ou link .mp4. Vazio = aparece “em breve”.</p></div>
+  <div class="dupla">
+    <div class="campo"><label>Módulo</label><select id="aM"></select></div>
+    <div class="campo"><label>Duração</label><input id="aD" type="text" placeholder="8 min"></div>
+  </div>
+  <div class="campo"><label>Descrição</label><textarea id="aDs"></textarea></div>
+  <div class="campo"><label>Prompts (o aluno copia com um clique)</label><textarea id="aPr" style="min-height:130px;font-family:ui-monospace,monospace;font-size:13px" placeholder="# Título do prompt&#10;texto do prompt...&#10;&#10;# Outro prompt&#10;texto..."></textarea><p class="dica">Comece cada prompt com uma linha “# Título”.</p></div>
+  <div class="campo"><label>Material complementar (resumo / guia passo a passo)</label><textarea id="aGu" style="min-height:160px" placeholder="## O que você aprende&#10;- item&#10;&#10;## Passo a passo&#10;1. primeiro passo"></textarea><p class="dica">Use “## ” para títulos, “- ” para tópicos, “1. ” para passos e **negrito**.</p></div>
+  <div class="campo"><label>Links e materiais (um por linha: nome | link)</label><textarea id="aMt" placeholder="Pack de prompts | https://drive.google.com/..."></textarea></div>
+  <div class="dupla">
+    <div class="campo"><label>Ordem</label><input id="aO" type="text" inputmode="numeric"></div>
+    <div class="campo"><label>Publicada</label><select id="aP"><option value="1">Sim</option><option value="0">Não (oculta)</option></select></div>
+  </div>
+  <div class="rod"><button type="button" class="btn ghost sm" id="aX">Excluir</button><span style="display:flex;gap:10px"><button type="button" class="btn ghost sm" onclick="dlg.close()">Cancelar</button><button class="btn sm" id="aS">Salvar</button></span></div>
+</form></dialog>
+
+<script type="module">
+import { A, embed, esc, avisoDemo } from './area/atalho.js';
+avisoDemo();
+const $ = id => document.getElementById(id);
+if (!(await A.usuario())) location.replace('entrar.html');
+if (!(await A.ehAdmin())) location.replace('aulas.html');
+$('sair').onclick = () => A.sair();
+document.querySelectorAll('.abas button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.abas button').forEach(x => x.classList.toggle('on', x === b));
+  $('tAulas').hidden = b.dataset.t !== 'aulas'; $('tAlunos').hidden = b.dataset.t !== 'alunos';
+  if (b.dataset.t === 'alunos') alunos();
+});
+
+let curso = [];
+async function carrega() { curso = await A.curso(); desenha() }
+function desenha() {
+  const tot = curso.reduce((s, m) => s + m.aulas.length, 0), com = curso.reduce((s, m) => s + m.aulas.filter(a => embed(a.video_url)).length, 0);
+  $('tAulas').innerHTML = `<div class="titulo-sec" style="margin-top:0"><h2>Conteúdo</h2><span>${com} de ${tot} aulas com vídeo</span></div>
+  ${curso.map(m => `<div class="bloco"><header><span class="num">${m.ordem}</span><h3>${esc(m.titulo)}</h3>
+    <button class="ic" data-em="${m.id}" title="Editar módulo">✎</button><button class="btn sm" data-nova="${m.id}">+ Aula</button></header>
+    ${m.aulas.map(a => `<div class="linha"><span style="color:var(--mut)">${a.ordem}</span><span>${esc(a.titulo)}</span>
+      <span class="st ${a.publicada === false ? 'o' : embed(a.video_url) ? 'v' : ''}">${a.publicada === false ? 'oculta' : embed(a.video_url) ? 'com vídeo' : 'em breve'}</span>
+      <button class="ic" data-ea="${a.id}" title="Editar aula">✎</button></div>`).join('')}</div>`).join('')}
+  <button class="btn ghost" id="novoMod">+ Novo módulo</button>`;
+  $('tAulas').querySelectorAll('[data-ea]').forEach(b => b.onclick = () => abre(curso.flatMap(m => m.aulas).find(a => a.id === b.dataset.ea)));
+  $('tAulas').querySelectorAll('[data-nova]').forEach(b => b.onclick = () => { const m = curso.find(x => x.id === b.dataset.nova); abre({ modulo_id: m.id, ordem: m.aulas.length + 1, titulo: '', materiais: [], publicada: true }) });
+  $('tAulas').querySelectorAll('[data-em]').forEach(b => b.onclick = () => editaMod(curso.find(x => x.id === b.dataset.em)));
+  $('novoMod').onclick = () => editaMod({ ordem: curso.length, titulo: '', descricao: '' });
+}
+async function editaMod(m) {
+  const t = prompt('Nome do módulo', m.titulo); if (t === null || !t.trim()) return;
+  const d = prompt('Descrição curta', m.descricao || ''); if (d === null) return;
+  const o = prompt('Número do módulo', m.ordem); if (o === null) return;
+  await A.salvar('modulos', { id: m.id, ordem: +o || 0, titulo: t.trim(), descricao: d.trim() }); carrega();
+}
+let atual = null;
+function abre(a) {
+  atual = a; $('dt').textContent = a.id ? 'Editar aula' : 'Nova aula';
+  $('aM').innerHTML = curso.map(m => `<option value="${m.id}">${m.ordem} · ${esc(m.titulo)}</option>`).join('');
+  $('aT').value = a.titulo || ''; $('aV').value = a.video_url || ''; $('aM').value = a.modulo_id; $('aD').value = a.duracao || '';
+  $('aDs').value = a.descricao || ''; $('aO').value = a.ordem ?? ''; $('aP').value = a.publicada === false ? '0' : '1';
+  $('aMt').value = (a.materiais || []).filter(x => x.url).map(x => `${x.nome} | ${x.url}`).join('\n');
+  $('aGu').value = ((a.materiais || []).find(x => x.tipo === 'guia') || {}).texto || '';
+  $('aPr').value = (a.materiais || []).filter(x => x.tipo === 'prompt').map(x => `# ${x.nome}\n${x.texto}`).join('\n\n');
+  $('aX').hidden = !a.id; prev(); $('dlg').showModal();
+}
+function prev() { const v = embed($('aV').value.trim()); $('prev').hidden = !v; $('prev').innerHTML = v }
+$('aV').oninput = prev;
+$('fa').onsubmit = async e => {
+  e.preventDefault(); $('aS').disabled = true;
+  const prompts = $('aPr').value.split(/^# /m).map(b => b.trim()).filter(Boolean).map(b => { const i = b.indexOf('\n'); return { tipo: 'prompt', nome: (i < 0 ? b : b.slice(0, i)).trim(), texto: i < 0 ? '' : b.slice(i + 1).trim() } }).filter(p => p.texto);
+  const links = $('aMt').value.split('\n').map(l => l.split('|').map(s => s.trim())).filter(p => p[1]).map(([nome, url]) => ({ nome, url }));
+  const guia = $('aGu').value.trim() ? [{ tipo: 'guia', nome: 'Material complementar', texto: $('aGu').value.trim() }] : [];
+  const materiais = [...prompts, ...guia, ...links];
+  try {
+    await A.salvar('aulas', { id: atual.id, modulo_id: $('aM').value, ordem: +$('aO').value || 1, titulo: $('aT').value.trim(),
+      video_url: $('aV').value.trim(), duracao: $('aD').value.trim(), descricao: $('aDs').value.trim(), materiais, publicada: $('aP').value === '1' });
+    $('dlg').close(); carrega();
+  } catch (err) { alert('Erro ao salvar: ' + err.message) }
+  $('aS').disabled = false;
+};
+$('aX').onclick = async () => { if (!confirm('Excluir esta aula?')) return; await A.excluir('aulas', atual.id); $('dlg').close(); carrega() };
+
+async function alunos() {
+  const l = await A.alunos(), at = l.filter(x => x.status === 'ativa').length;
+  $('tAlunos').innerHTML = `<div class="titulo-sec" style="margin-top:0"><h2>Alunos</h2><span>${at} ativos · ${l.length - at} reembolsados</span></div>
+  <form class="add" id="fn"><input id="nE" type="email" placeholder="e-mail do aluno" required><input id="nN" type="text" placeholder="nome (opcional)"><button class="btn sm">Liberar acesso manual</button></form>
+  <p class="dica" style="margin:-6px 0 16px">Quem você libera aqui entra em /entrar → “Receber link por e-mail” e cria a senha.</p>
+  <div class="bloco" style="overflow:auto"><table><thead><tr><th>E-mail</th><th>Nome</th><th>Desde</th><th>Status</th><th></th></tr></thead><tbody>
+  ${l.map(x => `<tr><td>${esc(x.email)}</td><td>${esc(x.nome || '')}</td><td>${new Date(x.criado_em).toLocaleDateString('pt-BR')}</td>
+  <td><span class="st ${x.status === 'ativa' ? 'v' : 'o'}" style="font-size:12px;padding:3px 9px;border-radius:99px">${x.status}</span></td>
+  <td><button class="ic" data-al="${esc(x.email)}" data-s="${x.status === 'ativa' ? 'reembolsada' : 'ativa'}">${x.status === 'ativa' ? 'Bloquear' : 'Reativar'}</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+  $('tAlunos').querySelectorAll('.st').forEach(s => s.style.background = s.classList.contains('v') ? '#c6ff3d1f' : '#ff6b6b1f');
+  $('tAlunos').querySelectorAll('.st').forEach(s => s.style.color = s.classList.contains('v') ? 'var(--lime)' : 'var(--erro)');
+  $('fn').onsubmit = async e => { e.preventDefault(); await A.salvarAluno($('nE').value, 'ativa', $('nN').value.trim()); alunos() };
+  $('tAlunos').querySelectorAll('[data-al]').forEach(b => b.onclick = async () => { await A.salvarAluno(b.dataset.al, b.dataset.s); alunos() });
+}
+carrega();
+</script>
+</body>
+</html>

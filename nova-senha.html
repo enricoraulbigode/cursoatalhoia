@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="area/area.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="area/config.js"></script>
+<title>Criar senha · Atalho IA</title>
+</head>
+<body>
+<main class="acesso">
+  <aside class="lado">
+    <div class="grade"></div>
+    <a class="logo" href="index.html"><img src="img/icone.png" alt="">ATALHO <b>IA</b></a>
+    <h2>Senha nova, <em>mesmo atalho.</em></h2>
+    <img class="boneco" src="img/joinha.webp" alt="">
+  </aside>
+  <section class="form">
+    <form class="caixa" id="f">
+      <h1>Crie sua senha</h1>
+      <p class="sub">Você vai usar ela junto com seu e-mail pra entrar.</p>
+      <div class="campo"><label for="senha">Nova senha</label><input id="senha" type="password" autocomplete="new-password" minlength="6" required placeholder="mínimo 6 caracteres"></div>
+      <button class="btn" id="b">Salvar e entrar <kbd>Enter ↵</kbd></button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+</main>
+<script type="module">
+import { A, avisoDemo } from './area/atalho.js';
+avisoDemo();
+const $ = id => document.getElementById(id);
+await new Promise(r => setTimeout(r, 400));
+if (!(await A.usuario()) && !A.DEMO) { $('msg').className = 'msg erro'; $('msg').innerHTML = 'Link expirado. <a class="link" href="entrar.html">Peça um novo</a>.'; $('b').disabled = true }
+$('f').onsubmit = async e => {
+  e.preventDefault(); $('b').disabled = true;
+  try { await A.novaSenha($('senha').value); location.href = 'aulas.html' }
+  catch (err) { $('msg').className = 'msg erro'; $('msg').textContent = err.message; $('b').disabled = false }
+};
+</script>
+</body>
+</html>

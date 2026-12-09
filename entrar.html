@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="area/area.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="area/config.js"></script>
+<title>Entrar · Atalho IA</title>
+</head>
+<body>
+<main class="acesso">
+  <aside class="lado">
+    <div class="grade"></div>
+    <a class="logo" href="index.html"><img src="img/icone.png" alt="">ATALHO <b>IA</b></a>
+    <h2>Bem-vindo de volta. <em>Bora pro próximo andar.</em></h2>
+    <img class="boneco" src="img/acenando.webp" alt="">
+  </aside>
+  <section class="form">
+    <form class="caixa" id="f">
+      <h1 id="tt">Área do aluno</h1>
+      <p class="sub" id="st">Entre com o e-mail que você usou na compra.</p>
+      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
+      <div class="campo" id="cSenha"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required minlength="6"></div>
+      <button class="btn" id="b">Entrar <kbd>Enter ↵</kbd></button>
+      <p class="msg" id="msg" role="status"></p>
+      <div class="rodape-form" id="rp">Primeiro acesso ou esqueceu a senha? <button type="button" class="link" id="modo">Receber link por e-mail</button></div>
+    </form>
+  </section>
+</main>
+<script type="module">
+import { A, avisoDemo } from './area/atalho.js';
+avisoDemo();
+if (await A.usuario()) location.replace('aulas.html');
+const $ = id => document.getElementById(id);
+let link = false;
+function modo(v) {
+  link = v;
+  $('cSenha').hidden = v; $('senha').required = !v;
+  $('tt').textContent = v ? 'Receber link de acesso' : 'Área do aluno';
+  $('st').textContent = v ? 'Mandamos um link pro seu e-mail. Por ele você entra e cria sua senha.' : 'Entre com o e-mail que você usou na compra.';
+  $('b').innerHTML = v ? 'Enviar link <kbd>Enter ↵</kbd>' : 'Entrar <kbd>Enter ↵</kbd>';
+  $('rp').innerHTML = v ? 'Lembrou a senha? <button type="button" class="link" id="modo">Voltar pro login</button>' : 'Primeiro acesso ou esqueceu a senha? <button type="button" class="link" id="modo">Receber link por e-mail</button>';
+  $('modo').onclick = () => modo(!link); $('msg').textContent = '';
+}
+$('modo').onclick = () => modo(true);
+$('f').onsubmit = async e => {
+  e.preventDefault(); const m = $('msg'); m.className = 'msg'; $('b').disabled = true;
+  try {
+    if (link) { await A.linkAcesso($('email').value); m.className = 'msg ok'; m.textContent = 'Pronto! Confira seu e-mail (e o spam) e clique no link.' }
+    else { await A.entrar($('email').value, $('senha').value); location.href = 'aulas.html' }
+  } catch (err) { m.className = 'msg erro'; m.textContent = err.message }
+  $('b').disabled = false;
+};
+</script>
+</body>
+</html>
