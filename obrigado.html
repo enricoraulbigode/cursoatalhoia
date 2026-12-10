@@ -11,6 +11,10 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="area/config.js"></script>
 <title>Bem-vindo ao Atalho IA</title>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','998275583002565');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=998275583002565&ev=PageView&noscript=1"/></noscript>
+<!-- /Meta Pixel -->
 </head>
 <body>
 <main class="acesso">
@@ -47,6 +51,7 @@ if (!sid && !A.DEMO) {
 } else {
   try {
     const r = await A.ativar(sid);
+    try { if (sid && !localStorage.getItem('px_'+sid)) { fbq('track','Purchase',{value:197,currency:'BRL',content_name:'Atalho IA'},{eventID:sid}); localStorage.setItem('px_'+sid,'1') } } catch (e) {}
     $('email').value = r.email; $('campos').hidden = false;
     $('st').textContent = (r.nome ? r.nome.split(' ')[0] + ', s' : 'S') + 'ó falta criar sua senha pra entrar nas aulas.';
   } catch (err) { $('st').textContent = ''; $('msg').className = 'msg erro'; $('msg').textContent = err.message }
