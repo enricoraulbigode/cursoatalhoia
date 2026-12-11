@@ -26,6 +26,7 @@ const u = await A.usuario();
 if (!u) location.replace('entrar.html');
 document.getElementById('sair').onclick = () => A.sair();
 if (await A.ehAdmin()) document.getElementById('lkAdmin').hidden = false;
+import('./area/suporte.js');
 
 let curso = [], feitas = new Set();
 const pub = m => m.aulas.filter(a => a.publicada !== false);
