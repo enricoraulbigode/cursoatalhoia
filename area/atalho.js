@@ -115,6 +115,25 @@ export const A = {
     if (DEMO) { const l = await A.alunos(); const x = l.find(a => a.email === email); x ? (x.status = status) : l.unshift({ email, nome, status, criado_em: new Date().toISOString() }); guarda.por('atalho_demo_alunos', l); return }
     const { error } = await sb.from('compras').upsert({ email, status, ...(nome ? { nome } : {}) }); if (error) throw error;
   },
+  // ---- suporte (chat aluno <-> admin)
+  async suporteMsgs(email) {
+    if (DEMO) return guarda.ler('atalho_demo_sup', []).filter(m => !email || m.aluno_email === email);
+    let q = sb.from('suporte').select('*').order('criado_em');
+    if (email) q = q.eq('aluno_email', email.toLowerCase());
+    const { data, error } = await q; if (error) throw error; return data || [];
+  },
+  async suporteEnviar(texto, alunoEmail) {
+    texto = String(texto || '').trim().slice(0, 2000); if (!texto) return;
+    const u = await A.usuario();
+    const linha = alunoEmail ? { aluno_email: alunoEmail.toLowerCase(), de: 'admin', texto }
+      : { aluno_email: (u?.email || '').toLowerCase(), nome: u?.user_metadata?.nome || null, de: 'aluno', texto };
+    if (DEMO) { const l = guarda.ler('atalho_demo_sup', []); l.push({ ...linha, id: Date.now(), lida: false, criado_em: new Date().toISOString() }); guarda.por('atalho_demo_sup', l); return }
+    const { error } = await sb.from('suporte').insert(linha); if (error) throw error;
+  },
+  async suporteLer(alunoEmail) {
+    if (DEMO) { const l = guarda.ler('atalho_demo_sup', []); l.forEach(m => { if (alunoEmail ? (m.aluno_email === alunoEmail && m.de === 'aluno') : m.de === 'admin') m.lida = true }); guarda.por('atalho_demo_sup', l); return }
+    await sb.rpc('suporte_ler', alunoEmail ? { p_email: alunoEmail } : {});
+  },
 };
 
 // vídeo: YouTube (não listado), Vimeo, Bunny ou .mp4
